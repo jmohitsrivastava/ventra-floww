@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: service-registry
+
+server:
+  port: 8080  # आपका सर्वर 8080 पोर्ट पर ही चलेगा
+
+eureka:
+  client:
+    # अपने आप को दूसरे Eureka सर्वर में रजिस्टर न करें
+    register-with-eureka: false
+    # दूसरे Eureka सर्वर से रजिस्ट्री न fetch करें
+    fetch-registry: false
+    service-url:
+      # खुद को ही default URL बताएं (इससे error बंद हो जाएगा)
+      defaultZone: http://localhost:${server.port}/eureka/
+
+  instance:
+    hostname: localhost
